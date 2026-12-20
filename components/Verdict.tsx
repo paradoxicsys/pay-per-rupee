@@ -10,13 +10,19 @@ const BAND_STYLE: Record<PeBand, string> = {
   "expectations-heavy": "bg-rose-100 text-rose-900 dark:bg-rose-900/50 dark:text-rose-200",
 };
 
-export function Verdict({ summary }: { summary: Summary }) {
+interface VerdictProps {
+  summary: Summary;
+  /** Where the numbers came from; shown under the summary and included when copying. */
+  dataLine?: string;
+}
+
+export function Verdict({ summary, dataLine }: VerdictProps) {
   const [copyStatus, setCopyStatus] = useState("");
   const canCopy = summary.status === "ok" || summary.status === "loss-making";
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(summary.text);
+      await navigator.clipboard.writeText(dataLine ? `${summary.text}\n\n${dataLine}` : summary.text);
       setCopyStatus("Copied!");
     } catch {
       setCopyStatus("Couldn't copy. Select the text and copy it manually.");
@@ -45,6 +51,7 @@ export function Verdict({ summary }: { summary: Summary }) {
         )}
       </div>
       <p className="text-base leading-relaxed sm:text-lg">{summary.text}</p>
+      {dataLine && <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">{dataLine}</p>}
       {canCopy && (
         <div className="flex items-center gap-3">
           <button

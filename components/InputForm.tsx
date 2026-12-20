@@ -1,10 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
+import type { SourcedField } from "@/lib/data/overrides";
 import type { FormErrors, FormState } from "@/lib/form";
 import { formatShareCount, formatNumber } from "@/lib/format";
 import { parseNumberInput } from "@/lib/parse";
 import { PRESET_AS_OF, PRESET_ROUNDING_NOTE, PRESETS } from "@/lib/presets";
 import { SHARE_UNITS, toShareCount, type ShareUnit } from "@/lib/units";
+import { EditedTag } from "./EditedTag";
 import { Field } from "./Field";
 
 interface InputFormProps {
@@ -14,6 +17,12 @@ interface InputFormProps {
   onChange: <K extends keyof FormState>(field: K, value: FormState[K]) => void;
   onPreset: (id: string) => void;
   onClear: () => void;
+  /** Fields changed from their sourced values. */
+  edited?: Set<SourcedField>;
+  /** Rendered above the examples (company search). */
+  searchSlot?: ReactNode;
+  /** Rendered under the filled-in figures (provenance panel). */
+  provenanceSlot?: ReactNode;
 }
 
 /** "= 42,40,000 shares (42.4 lakh)" so lakh/crore mix-ups are visible immediately. */
@@ -29,12 +38,24 @@ function sharesHint(form: FormState): string {
 
 const inputGroup = "flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900";
 
-export function InputForm({ form, errors, activePreset, onChange, onPreset, onClear }: InputFormProps) {
+export function InputForm({
+  form,
+  errors,
+  activePreset,
+  onChange,
+  onPreset,
+  onClear,
+  edited,
+  searchSlot,
+  provenanceSlot,
+}: InputFormProps) {
+  const tag = (f: SourcedField) => (edited?.has(f) ? <EditedTag /> : undefined);
   return (
     <form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()} aria-label="Company details">
+      {searchSlot}
       <section aria-labelledby="examples-heading" className="flex flex-col gap-2">
         <h2 id="examples-heading" className="text-sm font-semibold">
-          Try an example <span className="font-normal text-zinc-500 dark:text-zinc-400">({PRESET_AS_OF})</span>
+          Or try an example <span className="font-normal text-zinc-500 dark:text-zinc-400">({PRESET_AS_OF})</span>
         </h2>
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((p) => (
@@ -93,6 +114,7 @@ export function InputForm({ form, errors, activePreset, onChange, onPreset, onCl
           value={form.price}
           onChange={(v) => onChange("price", v)}
           error={errors.price}
+          tag={tag("price")}
         />
         <Field
           id="shares"
@@ -102,6 +124,7 @@ export function InputForm({ form, errors, activePreset, onChange, onPreset, onCl
           onChange={(v) => onChange("sharesValue", v)}
           error={errors.sharesValue}
           hint={sharesHint(form)}
+          tag={tag("shares")}
           addon={
             <>
               <label htmlFor="shares-unit" className="sr-only">
@@ -134,6 +157,7 @@ export function InputForm({ form, errors, activePreset, onChange, onPreset, onCl
           value={form.profit}
           onChange={(v) => onChange("profit", v)}
           error={errors.profit}
+          tag={tag("profit")}
           hint="TTM = last 12 months. Use a minus sign for a loss, e.g. -120."
         />
         <Field
@@ -145,6 +169,7 @@ export function InputForm({ form, errors, activePreset, onChange, onPreset, onCl
           value={form.adjustment}
           onChange={(v) => onChange("adjustment", v)}
           error={errors.adjustment}
+          tag={tag("adjustment")}
           hint="Subtracted from profit to get “core profit”, the profit the business really earns."
         />
         <Field
@@ -156,8 +181,11 @@ export function InputForm({ form, errors, activePreset, onChange, onPreset, onCl
           value={form.revenue}
           onChange={(v) => onChange("revenue", v)}
           error={errors.revenue}
+          tag={tag("revenue")}
         />
       </fieldset>
+
+      {provenanceSlot}
 
       <fieldset className={inputGroup}>
         {/* float + w-full puts the legend inside the box instead of on its border */}

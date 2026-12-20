@@ -14,6 +14,8 @@ interface FieldProps {
   inputMode?: "decimal" | "numeric" | "text";
   /** Extra control on the right, e.g. a unit selector. */
   addon?: ReactNode;
+  /** Small tag after the label, e.g. "Edited by you". Part of the label for screen readers. */
+  tag?: ReactNode;
 }
 
 /**
@@ -33,6 +35,7 @@ export function Field({
   placeholder,
   inputMode = "decimal",
   addon,
+  tag,
 }: FieldProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -43,6 +46,7 @@ export function Field({
       <label htmlFor={id} className="text-sm font-medium">
         {label}
         {optional && <span className="ml-1 font-normal text-zinc-500 dark:text-zinc-400">(optional)</span>}
+        {tag}
       </label>
       <div className="flex gap-2">
         <div
