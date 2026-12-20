@@ -1,3 +1,7 @@
+import { loadCuratedRecords } from "./data/curated";
+import { shareCountToUnit } from "./data/inputs";
+import type { CompanyRecord } from "./data/schema";
+import { computeTtm } from "./data/ttm";
 import type { ShareUnit } from "./units";
 import { toShareCount } from "./units";
 import type { ValuationInput } from "./valuation";
@@ -9,7 +13,7 @@ export const PRESET_ROUNDING_NOTE =
 export interface Preset {
   id: string;
   name: string;
-  ticker?: string;
+  ticker: string;
   price: number; // ₹
   sharesValue: number;
   sharesUnit: ShareUnit;
@@ -17,41 +21,42 @@ export interface Preset {
   adjustmentCr?: number;
   adjustmentNote?: string;
   revenueCr: number;
+  record: CompanyRecord;
 }
 
-/** Inputs exactly as given in the brief. Results are always calculated, never hard-coded. */
-export const PRESETS: Preset[] = [
-  {
-    id: "oyo",
-    name: "OYO (Oravel Stays)",
-    ticker: "PRISMOYO",
-    price: 14.68,
-    sharesValue: 1766,
-    sharesUnit: "crore",
-    profitCr: 994,
-    adjustmentCr: 678,
-    adjustmentNote: "one-off tax credit",
-    revenueCr: 9358,
-  },
-  {
-    id: "eternal",
-    name: "Eternal",
-    price: 410.25,
-    sharesValue: 965,
-    sharesUnit: "crore",
-    profitCr: 493,
-    revenueCr: 77956,
-  },
-  {
-    id: "mrf",
-    name: "MRF",
-    price: 131825,
-    sharesValue: 42.4,
-    sharesUnit: "lakh",
-    profitCr: 2276,
-    revenueCr: 33170,
-  },
+/** Which dataset companies are featured as preset buttons (an app choice, not data). */
+const FEATURED: { id: string; ticker: string }[] = [
+  { id: "oyo", ticker: "PRISMOYO" },
+  { id: "eternal", ticker: "ETERNAL" },
+  { id: "mrf", ticker: "MRF" },
 ];
+
+function recordToPreset(id: string, r: CompanyRecord): Preset {
+  const ttm = computeTtm(r.fundamentals);
+  const shares = shareCountToUnit(r.sharesOutstanding.value);
+  return {
+    id,
+    name: r.name,
+    ticker: r.ticker,
+    price: r.price.value,
+    sharesValue: shares.value,
+    sharesUnit: shares.unit,
+    profitCr: ttm.netProfitCr,
+    adjustmentCr: r.adjustment?.amountCr,
+    adjustmentNote: r.adjustment?.reason,
+    revenueCr: ttm.revenueCr,
+    record: r,
+  };
+}
+
+const records = loadCuratedRecords(); // validated at import: a bad file fails the build
+
+/** Presets now load from the curated dataset in data/companies/. */
+export const PRESETS: Preset[] = FEATURED.map(({ id, ticker }) => {
+  const r = records.find((x) => x.ticker === ticker);
+  if (!r) throw new Error(`Featured preset ${ticker} is missing from data/companies/`);
+  return recordToPreset(id, r);
+});
 
 export function presetToInput(p: Preset): ValuationInput {
   return {
