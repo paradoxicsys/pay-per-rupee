@@ -76,7 +76,7 @@ export function Calculator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
-      <div className="lg:sticky lg:top-6">
+      <div>
         <InputForm
           form={form}
           errors={errors}
