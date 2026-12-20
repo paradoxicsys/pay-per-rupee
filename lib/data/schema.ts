@@ -89,7 +89,8 @@ export const CompanyRecordSchema = z.strictObject({
   }),
   sharesOutstanding: z.strictObject({
     value: z.number().int("shares must be a whole number").positive("shares must be greater than 0"),
-    asOf: isoDate,
+    /** null = the date of the share count isn't known. */
+    asOf: isoDate.nullable(),
     source: SourceSchema,
   }),
   fundamentals: FundamentalsSchema,
@@ -101,6 +102,8 @@ export const CompanyRecordSchema = z.strictObject({
     })
     .optional(),
   lastVerified: isoDate.nullable(),
+  /** Open questions about the record, e.g. "verify ticker". Shown to users. */
+  notes: z.array(nonEmpty).optional(),
 });
 
 export type Source = z.infer<typeof SourceSchema>;
@@ -122,8 +125,8 @@ export class InvalidCompanyRecordError extends Error {
 function datesIn(r: CompanyRecord): [string, ISODate][] {
   const dates: [string, ISODate][] = [
     ["price.closeDate", r.price.closeDate],
-    ["sharesOutstanding.asOf", r.sharesOutstanding.asOf],
   ];
+  if (r.sharesOutstanding.asOf) dates.push(["sharesOutstanding.asOf", r.sharesOutstanding.asOf]);
   if (r.fundamentals.kind === "quarterly") {
     r.fundamentals.quarters.forEach((q, i) => dates.push([`fundamentals.quarters.${i}.periodEnd`, q.periodEnd]));
   } else if (r.fundamentals.periodEnd) {

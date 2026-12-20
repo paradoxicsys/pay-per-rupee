@@ -1,0 +1,54 @@
+{
+  "ticker": "PRISMOYO",
+  "name": "OYO (Oravel Stays)",
+  "exchange": "NSE",
+  "aliases": [
+    "OYO",
+    "Oravel Stays",
+    "PRISM"
+  ],
+  "basis": "unverified",
+  "price": {
+    "value": 14.68,
+    "closeDate": "2026-12-18",
+    "source": {
+      "label": "Preset figure (author-supplied): close of Fri 18 Dec 2026",
+      "verified": false,
+      "note": "Not yet checked against the exchange's official closing price."
+    }
+  },
+  "sharesOutstanding": {
+    "value": 17660000000,
+    "asOf": null,
+    "source": {
+      "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+      "verified": false,
+      "note": "Date of the share count not recorded; check the latest shareholding pattern."
+    }
+  },
+  "fundamentals": {
+    "kind": "ttmTotalsUnverified",
+    "revenueCr": 9358,
+    "netProfitCr": 994,
+    "periodEnd": null,
+    "source": {
+      "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+      "verified": false,
+      "note": "TTM period and consolidated/standalone basis not recorded."
+    }
+  },
+  "adjustment": {
+    "amountCr": 678,
+    "reason": "One-off tax credit included in reported profit; removed to show core profit.",
+    "source": {
+      "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+      "verified": false,
+      "note": "Amount and nature of the tax credit to be confirmed from the results filing notes."
+    }
+  },
+  "lastVerified": null,
+  "notes": [
+    "Ticker and exchange listing to be verified.",
+    "All figures are author-supplied presets, not yet checked against NSE/BSE filings."
+  ]
+}

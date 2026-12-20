@@ -1,0 +1,43 @@
+{
+  "ticker": "MRF",
+  "name": "MRF",
+  "exchange": "NSE",
+  "aliases": [
+    "Madras Rubber Factory"
+  ],
+  "basis": "unverified",
+  "price": {
+    "value": 131825,
+    "closeDate": "2026-12-18",
+    "source": {
+      "label": "Preset figure (author-supplied): close of Fri 18 Dec 2026",
+      "verified": false,
+      "note": "Not yet checked against the exchange's official closing price."
+    }
+  },
+  "sharesOutstanding": {
+    "value": 4240000,
+    "asOf": null,
+    "source": {
+      "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+      "verified": false,
+      "note": "Date of the share count not recorded; check the latest shareholding pattern."
+    }
+  },
+  "fundamentals": {
+    "kind": "ttmTotalsUnverified",
+    "revenueCr": 33170,
+    "netProfitCr": 2276,
+    "periodEnd": null,
+    "source": {
+      "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+      "verified": false,
+      "note": "TTM period and consolidated/standalone basis not recorded."
+    }
+  },
+  "lastVerified": null,
+  "notes": [
+    "Ticker and exchange listing to be verified.",
+    "All figures are author-supplied presets, not yet checked against NSE/BSE filings."
+  ]
+}

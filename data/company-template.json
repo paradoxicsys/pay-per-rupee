@@ -1,0 +1,90 @@
+{
+  "ticker": "TICKER (upper case, as on NSE/BSE)",
+  "name": "Company name as you want it shown",
+  "exchange": "NSE",
+  "aliases": [
+    "Former name",
+    "Brand name"
+  ],
+  "basis": "consolidated",
+  "price": {
+    "value": 0,
+    "closeDate": "YYYY-MM-DD",
+    "source": {
+      "label": "NSE closing price, DD Mon YYYY",
+      "url": "https://…",
+      "verified": false
+    }
+  },
+  "sharesOutstanding": {
+    "value": 0,
+    "asOf": "YYYY-MM-DD (quarter end of the shareholding pattern)",
+    "source": {
+      "label": "NSE shareholding pattern, Q? FY??",
+      "url": "https://…",
+      "verified": false
+    }
+  },
+  "fundamentals": {
+    "kind": "quarterly",
+    "quarters": [
+      {
+        "period": "Q? FY??",
+        "periodEnd": "YYYY-MM-DD",
+        "revenueCr": 0,
+        "netProfitCr": 0,
+        "source": {
+          "label": "NSE filing: Q? FY?? financial results (consolidated)",
+          "url": "https://…",
+          "verified": false
+        }
+      },
+      {
+        "period": "Q? FY??",
+        "periodEnd": "YYYY-MM-DD",
+        "revenueCr": 0,
+        "netProfitCr": 0,
+        "source": {
+          "label": "NSE filing: Q? FY?? financial results (consolidated)",
+          "url": "https://…",
+          "verified": false
+        }
+      },
+      {
+        "period": "Q? FY??",
+        "periodEnd": "YYYY-MM-DD",
+        "revenueCr": 0,
+        "netProfitCr": 0,
+        "source": {
+          "label": "NSE filing: Q? FY?? financial results (consolidated)",
+          "url": "https://…",
+          "verified": false
+        }
+      },
+      {
+        "period": "Q? FY??",
+        "periodEnd": "YYYY-MM-DD",
+        "revenueCr": 0,
+        "netProfitCr": 0,
+        "source": {
+          "label": "NSE filing: Q? FY?? financial results (consolidated)",
+          "url": "https://…",
+          "verified": false
+        }
+      }
+    ]
+  },
+  "adjustment": {
+    "amountCr": 0,
+    "reason": "Delete this whole block unless there is a one-off item. Explain it in a full sentence.",
+    "source": {
+      "label": "NSE filing: Q? FY?? results, note ?",
+      "url": "https://…",
+      "verified": false
+    }
+  },
+  "lastVerified": null,
+  "notes": [
+    "Anything still open, e.g. 'Q4 FY26 restated in Q1 FY27 filing'. Delete if none."
+  ]
+}
