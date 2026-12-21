@@ -1,0 +1,5588 @@
+{
+  "$comment": "Shared company cases for the TypeScript site (tests/golden-companies.test.ts) and the Rust API (api/tests/golden_companies.rs). TESTCO is fictional. Regenerate only after an intended change: UPDATE_GOLDEN=1 npx vitest run tests/golden-companies.test.ts",
+  "version": 1,
+  "validationToday": "2026-12-22",
+  "records": [
+    {
+      "label": "bundled PRISMOYO.json",
+      "bundled": "PRISMOYO"
+    },
+    {
+      "label": "bundled ETERNAL.json",
+      "bundled": "ETERNAL"
+    },
+    {
+      "label": "bundled MRF.json",
+      "bundled": "MRF"
+    },
+    {
+      "label": "TESTCO quarterly, verified, shares from Q2",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "TESTCO totals (unverified, period unknown)",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "ttmTotalsUnverified",
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodEnd": null,
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": false
+          }
+        },
+        "lastVerified": null
+      }
+    },
+    {
+      "label": "TESTCO totals with a known period",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "ttmTotalsUnverified",
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodEnd": "2026-06-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": false
+          }
+        },
+        "lastVerified": null
+      }
+    },
+    {
+      "label": "TESTCO quarterly with an adjustment and one unverified quarter",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 12345678,
+          "asOf": "2026-03-31",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": false
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q2 FY26",
+              "periodEnd": "2025-09-30",
+              "revenueCr": 50.25,
+              "netProfitCr": 5.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 50.25,
+              "netProfitCr": 5.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 50.25,
+              "netProfitCr": 5.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": false
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 50.25,
+              "netProfitCr": 5.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19",
+        "adjustment": {
+          "amountCr": 3.3,
+          "reason": "A fictional one-off gain, removed for testing.",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true,
+            "url": "https://example.com/filing"
+          }
+        }
+      }
+    },
+    {
+      "label": "TESTCO loss-making quarterly",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 50.25,
+              "netProfitCr": -10,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 50.25,
+              "netProfitCr": -10,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 50.25,
+              "netProfitCr": -10,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 50.25,
+              "netProfitCr": 2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "record": 0,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 9358,
+          "netProfitCr": 994,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue",
+            "adjustment"
+          ],
+          "badges": [
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 25924.88
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 316
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.5628539071347678
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.17893544733861835
+          },
+          "pe": {
+            "ok": true,
+            "value": 82.04075949367088
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.03376789912374439
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 2.7703440906176535
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1036.9952
+              },
+              "growth": {
+                "ok": true,
+                "value": 3.2816303797468356
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 518.4976
+              },
+              "growth": {
+                "ok": true,
+                "value": 1.6408151898734178
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 0,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 9358,
+          "netProfitCr": 994,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue",
+            "adjustment"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 25924.88
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 316
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.5628539071347678
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.17893544733861835
+          },
+          "pe": {
+            "ok": true,
+            "value": 82.04075949367088
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.03376789912374439
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 2.7703440906176535
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1036.9952
+              },
+              "growth": {
+                "ok": true,
+                "value": 3.2816303797468356
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 518.4976
+              },
+              "growth": {
+                "ok": true,
+                "value": 1.6408151898734178
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 0,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 9358,
+          "netProfitCr": 994,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue",
+            "adjustment"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 25924.88
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 316
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.5628539071347678
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.17893544733861835
+          },
+          "pe": {
+            "ok": true,
+            "value": 82.04075949367088
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.03376789912374439
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 2.7703440906176535
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1036.9952
+              },
+              "growth": {
+                "ok": true,
+                "value": 3.2816303797468356
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 518.4976
+              },
+              "growth": {
+                "ok": true,
+                "value": 1.6408151898734178
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 0,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 9358,
+          "netProfitCr": 994,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue",
+            "adjustment"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 25924.88
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 316
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.5628539071347678
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.17893544733861835
+          },
+          "pe": {
+            "ok": true,
+            "value": 82.04075949367088
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.03376789912374439
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 2.7703440906176535
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1036.9952
+              },
+              "growth": {
+                "ok": true,
+                "value": 3.2816303797468356
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 518.4976
+              },
+              "growth": {
+                "ok": true,
+                "value": 1.6408151898734178
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 1,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 77956,
+          "netProfitCr": 493,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 395891.25
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 493
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "pe": {
+            "ok": true,
+            "value": 803.0248478701826
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.00632408025039766
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 5.078393580994407
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 15835.65
+              },
+              "growth": {
+                "ok": true,
+                "value": 32.1209939148073
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 7917.825
+              },
+              "growth": {
+                "ok": true,
+                "value": 16.06049695740365
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 1,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 77956,
+          "netProfitCr": 493,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 395891.25
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 493
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "pe": {
+            "ok": true,
+            "value": 803.0248478701826
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.00632408025039766
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 5.078393580994407
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 15835.65
+              },
+              "growth": {
+                "ok": true,
+                "value": 32.1209939148073
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 7917.825
+              },
+              "growth": {
+                "ok": true,
+                "value": 16.06049695740365
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 1,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 77956,
+          "netProfitCr": 493,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 395891.25
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 493
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "pe": {
+            "ok": true,
+            "value": 803.0248478701826
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.00632408025039766
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 5.078393580994407
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 15835.65
+              },
+              "growth": {
+                "ok": true,
+                "value": 32.1209939148073
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 7917.825
+              },
+              "growth": {
+                "ok": true,
+                "value": 16.06049695740365
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 1,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 77956,
+          "netProfitCr": 493,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 395891.25
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 493
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 0.510880829015544
+          },
+          "pe": {
+            "ok": true,
+            "value": 803.0248478701826
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.00632408025039766
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 5.078393580994407
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 15835.65
+              },
+              "growth": {
+                "ok": true,
+                "value": 32.1209939148073
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 7917.825
+              },
+              "growth": {
+                "ok": true,
+                "value": 16.06049695740365
+              }
+            }
+          ],
+          "position": null,
+          "band": "expectations-heavy"
+        }
+      }
+    },
+    {
+      "record": 2,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 33170,
+          "netProfitCr": 2276,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 55893.8
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 2276
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "pe": {
+            "ok": true,
+            "value": 24.557908611599295
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.0686162194754296
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 1.6850708471510403
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2235.752
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.9823163444639719
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1117.876
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.49115817223198593
+              }
+            }
+          ],
+          "position": null,
+          "band": "fair"
+        }
+      }
+    },
+    {
+      "record": 2,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 33170,
+          "netProfitCr": 2276,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 55893.8
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 2276
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "pe": {
+            "ok": true,
+            "value": 24.557908611599295
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.0686162194754296
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 1.6850708471510403
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2235.752
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.9823163444639719
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1117.876
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.49115817223198593
+              }
+            }
+          ],
+          "position": null,
+          "band": "fair"
+        }
+      }
+    },
+    {
+      "record": 2,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 33170,
+          "netProfitCr": 2276,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 55893.8
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 2276
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "pe": {
+            "ok": true,
+            "value": 24.557908611599295
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.0686162194754296
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 1.6850708471510403
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2235.752
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.9823163444639719
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1117.876
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.49115817223198593
+              }
+            }
+          ],
+          "position": null,
+          "band": "fair"
+        }
+      }
+    },
+    {
+      "record": 2,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 33170,
+          "netProfitCr": 2276,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Preset figures as of Fri 18 Dec 2026 close (author-supplied); quarterly split to be verified from exchange filings",
+              "verified": false,
+              "note": "TTM period and consolidated/standalone basis not recorded."
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "unknown",
+            "message": "Date of the share count not recorded"
+          },
+          "unverified": [
+            "price",
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            },
+            {
+              "kind": "unknown",
+              "text": "Share count date unknown"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 55893.8
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 2276
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 5367.924528301887
+          },
+          "pe": {
+            "ok": true,
+            "value": 24.557908611599295
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.0686162194754296
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 1.6850708471510403
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2235.752
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.9823163444639719
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 1117.876
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.49115817223198593
+              }
+            }
+          ],
+          "position": null,
+          "band": "fair"
+        }
+      }
+    },
+    {
+      "record": 3,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 401,
+          "netProfitCr": 25.7,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "fresh",
+            "message": "Results up to Q2 FY27, the latest due"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [],
+          "badges": []
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 25.7
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "pe": {
+            "ok": true,
+            "value": 3.8910505836575875
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.06408977556109725
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.24937655860349128
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1556420233463035
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.07782101167315175
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 3,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 401,
+          "netProfitCr": 25.7,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "fresh",
+            "message": "Results up to Q2 FY27, the latest due"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 25.7
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "pe": {
+            "ok": true,
+            "value": 3.8910505836575875
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.06408977556109725
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.24937655860349128
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1556420233463035
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.07782101167315175
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 3,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 401,
+          "netProfitCr": 25.7,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q2 FY27; Q3 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q3 FY27 pattern should be out"
+          },
+          "unverified": [],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 25.7
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "pe": {
+            "ok": true,
+            "value": 3.8910505836575875
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.06408977556109725
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.24937655860349128
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1556420233463035
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.07782101167315175
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 3,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 401,
+          "netProfitCr": 25.7,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q2 FY27; Q4 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q4 FY27 pattern should be out"
+          },
+          "unverified": [],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 25.7
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 25.7
+          },
+          "pe": {
+            "ok": true,
+            "value": 3.8910505836575875
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.06408977556109725
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.24937655860349128
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1556420233463035
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.07782101167315175
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 4,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 4,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 4,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q3 FY27 pattern should be out"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 4,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": null,
+          "periodEnd": null,
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "unknown",
+            "message": "TTM period not stated, so we can't tell how recent the results are"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q4 FY27 pattern should be out"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            },
+            {
+              "kind": "unknown",
+              "text": "TTM period not stated"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 5,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q2 FY27 should be out"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 5,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q2 FY27 should be out"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 5,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q3 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q3 FY27 pattern should be out"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 5,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 400,
+          "netProfitCr": 40,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "totals",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q4 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q4 FY27 pattern should be out"
+          },
+          "unverified": [
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 40
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 40
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 40
+          },
+          "pe": {
+            "ok": true,
+            "value": 2.5
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.1
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.25
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.05
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 6,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": 20.4,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q2 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q4 FY26; Q2 FY27 pattern should be out"
+          },
+          "unverified": [
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 123.45678
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 17.099999999999998
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 16.52400135496811
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 13.851001135782091
+          },
+          "pe": {
+            "ok": true,
+            "value": 7.219694736842106
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.08507462686567163
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.6142128358208955
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4.9382712
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.2887877894736842
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2.4691356
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1443938947368421
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 6,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": 20.4,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q2 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q4 FY26; Q2 FY27 pattern should be out"
+          },
+          "unverified": [
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 123.45678
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 17.099999999999998
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 16.52400135496811
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 13.851001135782091
+          },
+          "pe": {
+            "ok": true,
+            "value": 7.219694736842106
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.08507462686567163
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.6142128358208955
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4.9382712
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.2887877894736842
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2.4691356
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1443938947368421
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 6,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": 20.4,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q3 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q4 FY26; Q3 FY27 pattern should be out"
+          },
+          "unverified": [
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 123.45678
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 17.099999999999998
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 16.52400135496811
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 13.851001135782091
+          },
+          "pe": {
+            "ok": true,
+            "value": 7.219694736842106
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.08507462686567163
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.6142128358208955
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4.9382712
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.2887877894736842
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2.4691356
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1443938947368421
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 6,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": 20.4,
+          "periodLabel": "TTM to Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "verified": false,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": false
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q1 FY27; Q4 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q4 FY26; Q4 FY27 pattern should be out"
+          },
+          "unverified": [
+            "shares",
+            "profit & revenue"
+          ],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            },
+            {
+              "kind": "unverified",
+              "text": "Unverified: not yet checked against exchange filings"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 123.45678
+          },
+          "hasAdjustment": true,
+          "coreProfitCr": {
+            "ok": true,
+            "value": 17.099999999999998
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": 16.52400135496811
+          },
+          "coreEps": {
+            "ok": true,
+            "value": 13.851001135782091
+          },
+          "pe": {
+            "ok": true,
+            "value": 7.219694736842106
+          },
+          "margin": {
+            "ok": true,
+            "value": 0.08507462686567163
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.6142128358208955
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4.9382712
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.2887877894736842
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2.4691356
+              },
+              "growth": {
+                "ok": true,
+                "value": 0.1443938947368421
+              }
+            }
+          ],
+          "position": null,
+          "band": "cheap-ish"
+        }
+      }
+    },
+    {
+      "record": 7,
+      "today": "2026-12-19",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": -28,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "fresh",
+            "tradingDaysOld": 0,
+            "message": "Price is the close of 18 Dec 2026"
+          },
+          "fundamentals": {
+            "level": "fresh",
+            "message": "Results up to Q2 FY27, the latest due"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [],
+          "badges": []
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": -28
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": -28
+          },
+          "coreEps": {
+            "ok": true,
+            "value": -28
+          },
+          "pe": {
+            "ok": false,
+            "reason": "loss-making"
+          },
+          "margin": {
+            "ok": true,
+            "value": -0.13930348258706468
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.4975124378109453
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            }
+          ],
+          "position": null,
+          "band": null
+        }
+      }
+    },
+    {
+      "record": 7,
+      "today": "2026-12-28",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": -28,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 6,
+            "message": "Price may be stale: close of 18 Dec 2026 (6 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "fresh",
+            "message": "Results up to Q2 FY27, the latest due"
+          },
+          "shares": {
+            "level": "fresh",
+            "message": "Share count as of 30 Sept 2026"
+          },
+          "unverified": [],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": -28
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": -28
+          },
+          "coreEps": {
+            "ok": true,
+            "value": -28
+          },
+          "pe": {
+            "ok": false,
+            "reason": "loss-making"
+          },
+          "margin": {
+            "ok": true,
+            "value": -0.13930348258706468
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.4975124378109453
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            }
+          ],
+          "position": null,
+          "band": null
+        }
+      }
+    },
+    {
+      "record": 7,
+      "today": "2027-02-20",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": -28,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 45,
+            "message": "Price may be stale: close of 18 Dec 2026 (45 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q2 FY27; Q3 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q3 FY27 pattern should be out"
+          },
+          "unverified": [],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": -28
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": -28
+          },
+          "coreEps": {
+            "ok": true,
+            "value": -28
+          },
+          "pe": {
+            "ok": false,
+            "reason": "loss-making"
+          },
+          "margin": {
+            "ok": true,
+            "value": -0.13930348258706468
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.4975124378109453
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            }
+          ],
+          "position": null,
+          "band": null
+        }
+      }
+    },
+    {
+      "record": 7,
+      "today": "2027-06-01",
+      "expected": {
+        "ttm": {
+          "revenueCr": 201,
+          "netProfitCr": -28,
+          "periodLabel": "TTM to Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "verified": true,
+          "from": "quarterly",
+          "sources": [
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            },
+            {
+              "label": "Test fixture (fictional)",
+              "verified": true
+            }
+          ]
+        },
+        "freshness": {
+          "price": {
+            "level": "stale",
+            "tradingDaysOld": 117,
+            "message": "Price may be stale: close of 18 Dec 2026 (117 trading days ago)"
+          },
+          "fundamentals": {
+            "level": "stale",
+            "message": "Results may be stale: latest is Q2 FY27; Q4 FY27 should be out"
+          },
+          "shares": {
+            "level": "stale",
+            "message": "Share count may be out of date: from Q2 FY27; Q4 FY27 pattern should be out"
+          },
+          "unverified": [],
+          "badges": [
+            {
+              "kind": "stale",
+              "text": "Price may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Results may be stale"
+            },
+            {
+              "kind": "stale",
+              "text": "Share count may be stale"
+            }
+          ]
+        },
+        "valuation": {
+          "marketCapCr": {
+            "ok": true,
+            "value": 100
+          },
+          "hasAdjustment": false,
+          "coreProfitCr": {
+            "ok": true,
+            "value": -28
+          },
+          "reportedEps": {
+            "ok": true,
+            "value": -28
+          },
+          "coreEps": {
+            "ok": true,
+            "value": -28
+          },
+          "pe": {
+            "ok": false,
+            "reason": "loss-making"
+          },
+          "margin": {
+            "ok": true,
+            "value": -0.13930348258706468
+          },
+          "priceToSales": {
+            "ok": true,
+            "value": 0.4975124378109453
+          },
+          "benchmarks": [
+            {
+              "multiple": 25,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 4
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            },
+            {
+              "multiple": 50,
+              "requiredProfitCr": {
+                "ok": true,
+                "value": 2
+              },
+              "growth": {
+                "ok": false,
+                "reason": "loss-making"
+              }
+            }
+          ],
+          "position": null,
+          "band": null
+        }
+      }
+    }
+  ],
+  "search": [
+    {
+      "query": "mrf",
+      "limit": 8,
+      "tickers": [
+        "MRF"
+      ]
+    },
+    {
+      "query": "MRF",
+      "limit": 8,
+      "tickers": [
+        "MRF"
+      ]
+    },
+    {
+      "query": "zomato",
+      "limit": 8,
+      "tickers": [
+        "ETERNAL"
+      ]
+    },
+    {
+      "query": "oyo",
+      "limit": 8,
+      "tickers": [
+        "PRISMOYO"
+      ]
+    },
+    {
+      "query": "e",
+      "limit": 8,
+      "tickers": [
+        "ETERNAL",
+        "MRF",
+        "PRISMOYO"
+      ]
+    },
+    {
+      "query": "m",
+      "limit": 8,
+      "tickers": [
+        "MRF",
+        "ETERNAL",
+        "PRISMOYO"
+      ]
+    },
+    {
+      "query": "r",
+      "limit": 8,
+      "tickers": [
+        "ETERNAL",
+        "MRF",
+        "PRISMOYO"
+      ]
+    },
+    {
+      "query": "Oravel Stays",
+      "limit": 8,
+      "tickers": [
+        "PRISMOYO"
+      ]
+    },
+    {
+      "query": "rubber",
+      "limit": 8,
+      "tickers": [
+        "MRF"
+      ]
+    },
+    {
+      "query": "blink",
+      "limit": 8,
+      "tickers": [
+        "ETERNAL"
+      ]
+    },
+    {
+      "query": "xyz",
+      "limit": 8,
+      "tickers": []
+    },
+    {
+      "query": "",
+      "limit": 8,
+      "tickers": []
+    },
+    {
+      "query": "  ",
+      "limit": 8,
+      "tickers": []
+    },
+    {
+      "query": "&",
+      "limit": 8,
+      "tickers": []
+    },
+    {
+      "query": "r",
+      "limit": 1,
+      "tickers": [
+        "ETERNAL"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "label": "unknown top-level field",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19",
+        "pric": 1
+      }
+    },
+    {
+      "label": "unknown field in a source",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 1,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "x",
+            "verified": true,
+            "extra": 1
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "missing lastVerified (must be present, may be null)",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "lower-case ticker",
+      "data": {
+        "ticker": "testco",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "blank name",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "   ",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "unknown exchange",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NYSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "zero price",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 0,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "x",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "fractional shares",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10.5,
+          "asOf": null,
+          "source": {
+            "label": "x",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "impossible date",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-02-30"
+      }
+    },
+    {
+      "label": "badly written date",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-1-5"
+      }
+    },
+    {
+      "label": "date in the future",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2027-01-01"
+      }
+    },
+    {
+      "label": "only 3 quarters",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "quarters out of order",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "a gap between quarters",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q3 FY27",
+              "periodEnd": "2026-12-31",
+              "revenueCr": 50.25,
+              "netProfitCr": 5.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "malformed quarter label",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q5 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "periodEnd doesn't match the quarter",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-30",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "negative revenue",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": -1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    },
+    {
+      "label": "totals marked verified",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "ttmTotalsUnverified",
+          "revenueCr": 1,
+          "netProfitCr": 1,
+          "periodEnd": null,
+          "source": {
+            "label": "x",
+            "verified": true
+          }
+        },
+        "lastVerified": null
+      }
+    },
+    {
+      "label": "unknown fundamentals kind",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "annual",
+          "revenueCr": 1
+        },
+        "lastVerified": null
+      }
+    },
+    {
+      "label": "adjustment reason too short",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": 100,
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19",
+        "adjustment": {
+          "amountCr": 1,
+          "reason": "one-off",
+          "source": {
+            "label": "x",
+            "verified": true
+          }
+        }
+      }
+    },
+    {
+      "label": "number given as text",
+      "data": {
+        "ticker": "TESTCO",
+        "name": "Test Company Ltd (fictional)",
+        "exchange": "NSE",
+        "aliases": [
+          "Testy"
+        ],
+        "basis": "consolidated",
+        "price": {
+          "value": "100",
+          "closeDate": "2026-12-18",
+          "source": {
+            "label": "x",
+            "verified": true
+          }
+        },
+        "sharesOutstanding": {
+          "value": 10000000,
+          "asOf": "2026-09-30",
+          "source": {
+            "label": "Test fixture (fictional)",
+            "verified": true
+          }
+        },
+        "fundamentals": {
+          "kind": "quarterly",
+          "quarters": [
+            {
+              "period": "Q3 FY26",
+              "periodEnd": "2025-12-31",
+              "revenueCr": 100.1,
+              "netProfitCr": 10.1,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q4 FY26",
+              "periodEnd": "2026-03-31",
+              "revenueCr": 100.2,
+              "netProfitCr": 10.2,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q1 FY27",
+              "periodEnd": "2026-06-30",
+              "revenueCr": 100.3,
+              "netProfitCr": -5,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            },
+            {
+              "period": "Q2 FY27",
+              "periodEnd": "2026-09-30",
+              "revenueCr": 100.4,
+              "netProfitCr": 10.4,
+              "source": {
+                "label": "Test fixture (fictional)",
+                "verified": true
+              }
+            }
+          ]
+        },
+        "lastVerified": "2026-12-19"
+      }
+    }
+  ]
+}

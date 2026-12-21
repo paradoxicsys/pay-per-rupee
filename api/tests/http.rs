@@ -9,6 +9,7 @@ async fn health_says_ok() {
     let (status, body) = get("/health").await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(body["status"], json!("ok"));
+    assert_eq!(body["companies"], json!(3));
 }
 
 #[tokio::test]
@@ -103,4 +104,101 @@ async fn wrong_method_is_405_in_our_format() {
     let (status, body) = get("/v1/valuation").await;
     assert_eq!(status, StatusCode::METHOD_NOT_ALLOWED);
     assert_eq!(body["error"]["code"], json!("method_not_allowed"));
+}
+
+// --- GET /v1/companies ------------------------------------------------------
+
+fn tickers(body: &serde_json::Value) -> Vec<&str> {
+    body["results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["ticker"].as_str().unwrap())
+        .collect()
+}
+
+#[tokio::test]
+async fn list_all_companies_by_name() {
+    let (status, body) = get("/v1/companies").await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(tickers(&body), ["ETERNAL", "MRF", "PRISMOYO"]);
+    assert_eq!(
+        body["results"][1],
+        json!({ "ticker": "MRF", "name": "MRF", "exchange": "NSE" })
+    );
+}
+
+#[tokio::test]
+async fn search_by_alias_and_limit() {
+    let (_, body) = get("/v1/companies?q=zomato").await;
+    assert_eq!(tickers(&body), ["ETERNAL"]);
+    let (_, body) = get("/v1/companies?q=Oravel%20Stays").await;
+    assert_eq!(tickers(&body), ["PRISMOYO"]);
+    let (_, body) = get("/v1/companies?q=r&limit=1").await;
+    assert_eq!(tickers(&body).len(), 1);
+    let (_, body) = get("/v1/companies?q=").await;
+    assert!(tickers(&body).is_empty());
+}
+
+#[tokio::test]
+async fn bad_search_params_are_400() {
+    for path in [
+        "/v1/companies?limit=0",
+        "/v1/companies?limit=51",
+        "/v1/companies?limit=abc",
+        "/v1/companies?query=mrf",
+    ] {
+        let (status, body) = get(path).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{path}");
+        assert_eq!(body["error"]["code"], json!("invalid_query"), "{path}");
+    }
+}
+
+// --- GET /v1/companies/{ticker} ---------------------------------------------
+
+#[tokio::test]
+async fn company_detail_has_everything_the_stock_page_shows() {
+    let (status, body) = get("/v1/companies/MRF?today=2026-12-28").await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["today"], json!("2026-12-28"));
+    assert_eq!(body["company"]["ticker"], json!("MRF"));
+    assert_eq!(body["company"]["lastVerified"], json!(null));
+    assert_eq!(body["ttm"]["from"], json!("totals"));
+    assert_eq!(body["valuation"]["band"], json!("fair"));
+    // Fri 18 Dec → Mon 28 Dec is 6 trading days: stale after 5
+    assert_eq!(body["freshness"]["price"]["level"], json!("stale"));
+    assert_eq!(body["freshness"]["price"]["tradingDaysOld"], json!(6));
+    assert_eq!(body["freshness"]["shares"]["level"], json!("unknown"));
+}
+
+#[tokio::test]
+async fn company_found_by_lower_case_ticker_or_slug() {
+    let (status, body) = get("/v1/companies/prismoyo").await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        body["company"]["name"].as_str().map(|n| !n.is_empty()),
+        Some(true)
+    );
+    let pe = body["valuation"]["pe"]["value"].as_f64().unwrap();
+    assert!((pe - 82.04).abs() < 0.01, "OYO P/E on core profit was {pe}");
+}
+
+#[tokio::test]
+async fn unknown_company_is_404_with_a_clear_message() {
+    let (status, body) = get("/v1/companies/NOPE").await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    assert!(body["error"]["message"].as_str().unwrap().contains("NOPE"));
+}
+
+#[tokio::test]
+async fn bad_today_is_400() {
+    for path in [
+        "/v1/companies/MRF?today=2026-02-30",
+        "/v1/companies/MRF?today=tomorrow",
+        "/v1/companies/MRF?date=2026-12-28",
+    ] {
+        let (status, body) = get(path).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{path}");
+        assert_eq!(body["error"]["code"], json!("invalid_query"), "{path}");
+    }
 }

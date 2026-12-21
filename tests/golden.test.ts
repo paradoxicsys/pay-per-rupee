@@ -10,8 +10,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PRESETS, presetToInput } from "@/lib/presets";
-import { analyse, type Analysis, type ValuationInput } from "@/lib/valuation";
-import { peBand } from "@/lib/verdict";
+import { analyse, type ValuationInput } from "@/lib/valuation";
+import { expectAllFinite, expectClose, valuationJson as expected } from "./helpers/golden";
 
 const FILE = join(__dirname, "..", "fixtures", "valuation-cases.json");
 
@@ -62,32 +62,6 @@ const CASES: { name: string; input: ValuationInput }[] = [
   c("quantity without price", { quantity: 10 }),
 ];
 
-/**
- * Plain JSON view of an analysis (drops the echoed input) plus the P/E band,
- * which is what the Rust API's POST /v1/valuation returns.
- */
-function expected(a: Analysis) {
-  const { input: _input, ...rest } = a;
-  void _input;
-  return { ...rest, band: a.pe.ok ? peBand(a.pe.value) : null };
-}
-
-/** Equal within a relative 1e-12, the same tolerance the Rust tests use. */
-function closeTo(actual: unknown, want: unknown, path: string) {
-  if (typeof want === "number" && typeof actual === "number") {
-    const scale = Math.max(1, Math.abs(want));
-    expect(Math.abs(actual - want) / scale, path).toBeLessThanOrEqual(1e-12);
-  } else if (want && typeof want === "object") {
-    expect(actual, path).toBeTypeOf("object");
-    expect(actual === null, path).toBe(want === null);
-    if (actual === null) return;
-    expect(Object.keys(actual as object).sort(), path).toEqual(Object.keys(want).sort());
-    for (const k of Object.keys(want)) closeTo((actual as never)[k], (want as never)[k], `${path}.${k}`);
-  } else {
-    expect(actual, path).toEqual(want);
-  }
-}
-
 if (process.env.UPDATE_GOLDEN) {
   const file = {
     $comment:
@@ -108,14 +82,10 @@ describe("golden cases (shared with the Rust API)", () => {
   });
 
   it.each(golden.cases.map((g) => [g.name, g] as const))("%s", (_name, g) => {
-    closeTo(expected(analyse(g.input)), g.expected, "analysis");
+    expectClose(expected(analyse(g.input)), g.expected, "analysis");
   });
 
   it("never stores NaN or Infinity (JSON can't hold them anyway)", () => {
-    const walk = (v: unknown): void => {
-      if (typeof v === "number") expect(Number.isFinite(v)).toBe(true);
-      else if (v && typeof v === "object") Object.values(v).forEach(walk);
-    };
-    walk(golden);
+    expectAllFinite(golden);
   });
 });
