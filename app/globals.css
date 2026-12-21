@@ -1,24 +1,56 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Components use these through Tailwind classes such as
+ * bg-surface, border-line, text-muted, text-accent, so light and dark mode
+ * are switched in one place.
+ */
 :root {
-  --background: #f6f7f6;
-  --foreground: #17201b;
+  --background: #ffffff;
+  --foreground: #121815;
+  --surface: #ffffff;
+  --surface-muted: #f4f6f5;
+  --line: #e5e9e7;
+  --muted: #5d6964;
+  --accent: #0f766e;
+  --accent-strong: #0b5f58;
+  --accent-soft: #e7f4f1;
+  --positive: #0f8a5f;
+  --negative: #c93b3b;
   --focus: #0f766e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d100f;
+    --foreground: #e9eeeb;
+    --surface: #141817;
+    --surface-muted: #1a1f1d;
+    --line: #252b29;
+    --muted: #98a39e;
+    --accent: #2dd4bf;
+    --accent-strong: #5eead4;
+    --accent-soft: #0f2a27;
+    --positive: #34d399;
+    --negative: #f87171;
+    --focus: #5eead4;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0c0f0e;
-    --foreground: #e8ece9;
-    --focus: #5eead4;
-  }
 }
 
 body {
