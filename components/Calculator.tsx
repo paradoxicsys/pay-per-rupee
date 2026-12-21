@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
 import { CuratedDatasetProvider } from "@/lib/data/curated";
-import { localToday, type ISODate } from "@/lib/data/fiscal";
 import { assessFreshness } from "@/lib/data/freshness";
 import { editedFields, recordToForm, resetToSourced } from "@/lib/data/overrides";
 import { dataLine } from "@/lib/data/provenance";
@@ -16,6 +15,7 @@ import { InputForm } from "./InputForm";
 import { ProvenancePanel } from "./ProvenancePanel";
 import { Results } from "./Results";
 import { ScenarioSimulator } from "./ScenarioSimulator";
+import { useToday } from "./useToday";
 import { Verdict } from "./Verdict";
 
 const provider = new CuratedDatasetProvider();
@@ -28,27 +28,16 @@ interface Sourced {
 }
 
 /**
- * Today's date only exists in the browser. The page is pre-rendered on the
- * server, so during that render (and the first client render) this is null;
- * the freshness check runs right after. Using new Date() directly would make
- * server and browser HTML disagree (a "hydration mismatch").
- */
-function useToday(): ISODate | null {
-  return useSyncExternalStore(
-    () => () => {},
-    () => localToday(),
-    () => null,
-  );
-}
-
-/**
  * The only stateful component. It keeps the raw form text plus the sourced
  * record, and derives everything else (results, edited fields, freshness)
  * on each render, so nothing can get out of sync.
  */
-export function Calculator() {
-  const [sourced, setSourced] = useState<Sourced | null>(() => ({ record: START, form: recordToForm(START) }));
-  const [form, setForm] = useState<FormState>(() => recordToForm(START));
+export function Calculator({ initialRecord = START }: { initialRecord?: CompanyRecord }) {
+  const [sourced, setSourced] = useState<Sourced | null>(() => ({
+    record: initialRecord,
+    form: recordToForm(initialRecord),
+  }));
+  const [form, setForm] = useState<FormState>(() => recordToForm(initialRecord));
   const today = useToday();
 
   const { input, errors } = formToInput(form);

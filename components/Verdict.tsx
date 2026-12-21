@@ -1,14 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { BAND_LABEL, type PeBand, type Summary } from "@/lib/verdict";
+import { BAND_LABEL, type Summary } from "@/lib/verdict";
+import { BAND_STYLE } from "./bandStyle";
 
-const BAND_STYLE: Record<PeBand, string> = {
-  "cheap-ish": "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200",
-  fair: "bg-sky-100 text-sky-900 dark:bg-sky-900/50 dark:text-sky-200",
-  expensive: "bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200",
-  "expectations-heavy": "bg-rose-100 text-rose-900 dark:bg-rose-900/50 dark:text-rose-200",
-};
 
 interface VerdictProps {
   summary: Summary;

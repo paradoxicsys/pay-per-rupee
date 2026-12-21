@@ -22,6 +22,7 @@ The most "expensive" share is the cheapest by profit.
 
 ## Features
 
+- **Explore companies** and open a page for each one, with Overview, Valuation, Financials and Data sources tabs.
 - **Pay per ₹1 of profit (P/E)**, plus market cap, EPS, profit margin and price-to-sales. Every result shows its formula with your numbers plugged in.
 - **A plain-English verdict**, from "cheap-ish" to "expectations-heavy", with a copy button.
 - **Growth already priced in:** how much profit must grow to justify today's price.
