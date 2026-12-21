@@ -44,3 +44,9 @@ next-env.d.ts
 .idea/
 .claude/settings.local.json
 *.log
+
+# local-only notes (full development README)
+DEVELOPMENT.md
+# local-only design docs
+DATA.md
+data/README.md
