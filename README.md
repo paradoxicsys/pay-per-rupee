@@ -2,6 +2,8 @@
 
 > **Don't ask the share price. Ask what you pay for ₹1 of profit.**
 
+**[Try it live →](https://paradoxicsys.github.io/pay-per-rupee/)**
+
 A stock valuation calculator for beginner Indian investors. Enter a few numbers, or pick a company, and see what you really pay for its profit. Every step of the maths is explained in plain English.
 
 ## The idea
