@@ -20,13 +20,6 @@ _Figures as of Fri 18 Dec 2026 close; not yet verified against exchange filings.
 
 The most "expensive" share is the cheapest by profit.
 
-## Screenshots
-
-<p>
-  <img src="docs/screenshots/desktop-light.png" alt="Pay Per Rupee on desktop, showing OYO at ₹82.04 per ₹1 of profit" width="64%">
-  <img src="docs/screenshots/mobile-dark.png" alt="Pay Per Rupee on a phone in dark mode" width="30%">
-</p>
-
 ## Features
 
 - **Pay per ₹1 of profit (P/E)**, plus market cap, EPS, profit margin and price-to-sales. Every result shows its formula with your numbers plugged in.
