@@ -4,5 +4,7 @@
 //! directly, without opening a network port.
 
 pub mod app;
+pub mod error;
 pub mod metric;
 pub mod valuation;
+pub mod verdict;

@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PRESETS, presetToInput } from "@/lib/presets";
 import { analyse, type Analysis, type ValuationInput } from "@/lib/valuation";
+import { peBand } from "@/lib/verdict";
 
 const FILE = join(__dirname, "..", "fixtures", "valuation-cases.json");
 
@@ -61,11 +62,14 @@ const CASES: { name: string; input: ValuationInput }[] = [
   c("quantity without price", { quantity: 10 }),
 ];
 
-/** Plain JSON view of an analysis (drops the echoed input). */
+/**
+ * Plain JSON view of an analysis (drops the echoed input) plus the P/E band,
+ * which is what the Rust API's POST /v1/valuation returns.
+ */
 function expected(a: Analysis) {
   const { input: _input, ...rest } = a;
   void _input;
-  return rest;
+  return { ...rest, band: a.pe.ok ? peBand(a.pe.value) : null };
 }
 
 /** Equal within a relative 1e-12, the same tolerance the Rust tests use. */

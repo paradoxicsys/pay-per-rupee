@@ -1,7 +1,8 @@
 //! Runs the SAME golden cases as the website's tests/golden.test.ts.
 //! If the Rust and TypeScript implementations ever disagree, this fails.
 
-use pay_per_rupee_api::valuation::{ValuationInput, analyse};
+use pay_per_rupee_api::app::valuation;
+use pay_per_rupee_api::valuation::ValuationInput;
 use serde::Deserialize;
 use serde_json::Value;
 
@@ -58,7 +59,7 @@ fn rust_matches_every_golden_case() {
 
     let mut failures = Vec::new();
     for case in &file.cases {
-        let actual = serde_json::to_value(analyse(&case.input)).unwrap();
+        let actual = serde_json::to_value(valuation(&case.input)).unwrap();
         let mut problems = Vec::new();
         compare(&actual, &case.expected, "analysis", &mut problems);
         if !problems.is_empty() {
