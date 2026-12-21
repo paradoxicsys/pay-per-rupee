@@ -1,0 +1,6 @@
+# Keep the Docker build context small: the API image only needs api/ and data/companies.
+*
+!api/Cargo.toml
+!api/Cargo.lock
+!api/src
+!data/companies

@@ -6,7 +6,7 @@ use std::sync::Arc;
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
-use pay_per_rupee_api::app::app;
+use pay_per_rupee_api::app::{Config, app};
 use pay_per_rupee_api::catalog::Catalog;
 use pay_per_rupee_api::date::IsoDate;
 use serde_json::Value;
@@ -18,7 +18,7 @@ pub const TEST_TODAY: &str = "2026-12-22";
 pub fn test_app() -> axum::Router {
     let catalog =
         Catalog::bundled(IsoDate::parse(TEST_TODAY).unwrap()).expect("bundled data is valid");
-    app(Arc::new(catalog))
+    app(Arc::new(catalog), &Config::default())
 }
 
 /// Send a request straight into the router (no network port).

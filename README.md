@@ -40,6 +40,25 @@ npm run dev   # http://localhost:3000
 
 Requires Node.js 22.12 or newer. Built with Next.js, TypeScript and Tailwind CSS.
 
+## API (Rust)
+
+The same calculations are also available as a small JSON API, written in Rust with [Axum](https://github.com/tokio-rs/axum). It's in [`api/`](api/).
+
+```bash
+cd api
+cargo run          # http://localhost:8080
+cargo test
+```
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /health` | `{"status":"ok"}` while the server is up |
+| `POST /v1/valuation` | The full analysis for calculator inputs, e.g. `{"price":131825,"shares":4240000,"profitCr":2276}` |
+| `GET /v1/companies?q=zomato` | Matching companies (no `q`: all of them) |
+| `GET /v1/companies/MRF` | One company's figures, analysis and data freshness |
+
+The website and the API are checked against the same test cases (`fixtures/`), so they always give the same answers. To run it in Docker, build from the repository root: `docker build -f api/Dockerfile -t pay-per-rupee-api .`
+
 ## Disclaimer
 
 For learning only, not investment advice.

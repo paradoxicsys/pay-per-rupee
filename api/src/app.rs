@@ -1,11 +1,17 @@
 use std::sync::Arc;
+use std::time::Duration;
 
 use axum::extract::rejection::{JsonRejection, QueryRejection};
-use axum::extract::{Path, Query, State};
+use axum::extract::{DefaultBodyLimit, Path, Query, State};
+use axum::http::{HeaderName, HeaderValue, Method, StatusCode, header};
+use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
-use axum::{Json, Router};
+use axum::{Json, Router, middleware};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use tower_http::cors::{AllowOrigin, CorsLayer};
+use tower_http::set_header::SetResponseHeaderLayer;
+use tower_http::timeout::TimeoutLayer;
 
 use crate::catalog::{Catalog, CompanySummary, record_to_input};
 use crate::date::{DATE_RULE, IsoDate};
@@ -22,8 +28,72 @@ type AppState = Arc<Catalog>;
 pub const DEFAULT_SEARCH_LIMIT: usize = 8;
 pub const MAX_SEARCH_LIMIT: usize = 50;
 
+/// Request bodies are small JSON objects; anything bigger is a mistake or abuse.
+pub const MAX_BODY_BYTES: usize = 16 * 1024;
+/// Every answer is computed in microseconds; this only stops stuck connections.
+pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
+/// Websites allowed to call the API from a browser (CORS), unless
+/// ALLOWED_ORIGINS (comma-separated) says otherwise.
+pub const DEFAULT_ALLOWED_ORIGINS: &[&str] = &[
+    "https://paradoxicsys.github.io",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+];
+
+#[derive(Debug, Clone)]
+pub struct Config {
+    pub allowed_origins: Vec<HeaderValue>,
+}
+
+impl Config {
+    /// `allowed_origins`: e.g. Some("https://a.example,https://b.example"); None = defaults.
+    /// Invalid entries are skipped and returned, so the caller can warn about them.
+    pub fn new(allowed_origins: Option<&str>) -> (Config, Vec<String>) {
+        let list: Vec<String> = match allowed_origins {
+            Some(s) => s
+                .split(',')
+                .map(|o| o.trim().trim_end_matches('/').to_owned())
+                .filter(|o| !o.is_empty())
+                .collect(),
+            None => DEFAULT_ALLOWED_ORIGINS
+                .iter()
+                .map(|o| (*o).to_owned())
+                .collect(),
+        };
+        let mut ok = Vec::new();
+        let mut bad = Vec::new();
+        for o in list {
+            let valid = (o.starts_with("https://") || o.starts_with("http://"))
+                && o != "http://"
+                && o != "https://";
+            match HeaderValue::from_str(&o) {
+                Ok(v) if valid => ok.push(v),
+                _ => bad.push(o),
+            }
+        }
+        (
+            Config {
+                allowed_origins: ok,
+            },
+            bad,
+        )
+    }
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Config::new(None).0
+    }
+}
+
 /// Build the whole HTTP application.
-pub fn app(catalog: Arc<Catalog>) -> Router {
+pub fn app(catalog: Arc<Catalog>, config: &Config) -> Router {
+    let cors = CorsLayer::new()
+        .allow_origin(AllowOrigin::list(config.allowed_origins.clone()))
+        .allow_methods([Method::GET, Method::POST])
+        .allow_headers([header::CONTENT_TYPE])
+        .max_age(Duration::from_secs(3600));
+
     Router::new()
         .route("/health", get(health))
         .route("/v1/valuation", post(valuation_handler))
@@ -32,6 +102,32 @@ pub fn app(catalog: Arc<Catalog>) -> Router {
         .fallback(not_found)
         .method_not_allowed_fallback(wrong_method)
         .with_state(catalog)
+        // Layers wrap everything above; the last one added runs first.
+        .layer(DefaultBodyLimit::max(MAX_BODY_BYTES))
+        .layer(middleware::map_response(json_for_timeouts))
+        .layer(TimeoutLayer::with_status_code(
+            StatusCode::REQUEST_TIMEOUT,
+            REQUEST_TIMEOUT,
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::X_CONTENT_TYPE_OPTIONS,
+            HeaderValue::from_static("nosniff"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            HeaderName::from_static("referrer-policy"),
+            HeaderValue::from_static("no-referrer"),
+        ))
+        .layer(cors)
+}
+
+/// The timeout layer answers with an empty body; give it our JSON error format.
+async fn json_for_timeouts(res: Response) -> Response {
+    if res.status() == StatusCode::REQUEST_TIMEOUT
+        && !res.headers().contains_key(header::CONTENT_TYPE)
+    {
+        return ApiError::Timeout.into_response();
+    }
+    res
 }
 
 /// Liveness check: answers as long as the server is running.
@@ -153,4 +249,24 @@ async fn wrong_method() -> ApiError {
 
 async fn not_found() -> ApiError {
     ApiError::NotFound("No such endpoint.".into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn bare_timeout_becomes_json() {
+        let bare = StatusCode::REQUEST_TIMEOUT.into_response();
+        let res = json_for_timeouts(bare).await;
+        assert_eq!(res.status(), StatusCode::REQUEST_TIMEOUT);
+        assert_eq!(res.headers()[header::CONTENT_TYPE], "application/json");
+    }
+
+    #[tokio::test]
+    async fn other_responses_pass_through() {
+        let res = json_for_timeouts(StatusCode::OK.into_response()).await;
+        assert_eq!(res.status(), StatusCode::OK);
+        assert!(!res.headers().contains_key(header::CONTENT_TYPE));
+    }
 }

@@ -2,7 +2,7 @@ use std::net::SocketAddr;
 use std::process::ExitCode;
 use std::sync::Arc;
 
-use pay_per_rupee_api::app::app;
+use pay_per_rupee_api::app::{Config, app};
 use pay_per_rupee_api::catalog::Catalog;
 use pay_per_rupee_api::date::IsoDate;
 use tokio::net::TcpListener;
@@ -21,6 +21,13 @@ async fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+
+    let (config, rejected) = Config::new(std::env::var("ALLOWED_ORIGINS").ok().as_deref());
+    for o in rejected {
+        eprintln!(
+            "Ignoring invalid ALLOWED_ORIGINS entry: {o:?} (use full origins like https://example.com)"
+        );
+    }
 
     // Hosting platforms usually pass the port in $PORT.
     let port: u16 = std::env::var("PORT")
@@ -41,7 +48,7 @@ async fn main() -> ExitCode {
         catalog.len()
     );
 
-    if let Err(e) = axum::serve(listener, app(catalog))
+    if let Err(e) = axum::serve(listener, app(catalog, &config))
         .with_graceful_shutdown(shutdown_signal())
         .await
     {

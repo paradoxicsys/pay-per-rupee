@@ -21,6 +21,8 @@ pub enum ApiError {
     BadQuery(String),
     #[error("This endpoint doesn't accept that HTTP method.")]
     WrongMethod,
+    #[error("The request took too long.")]
+    Timeout,
 }
 
 impl ApiError {
@@ -32,6 +34,7 @@ impl ApiError {
             ApiError::NotFound(_) => (StatusCode::NOT_FOUND, "not_found"),
             ApiError::BadQuery(_) => (StatusCode::BAD_REQUEST, "invalid_query"),
             ApiError::WrongMethod => (StatusCode::METHOD_NOT_ALLOWED, "method_not_allowed"),
+            ApiError::Timeout => (StatusCode::REQUEST_TIMEOUT, "timeout"),
         }
     }
 }

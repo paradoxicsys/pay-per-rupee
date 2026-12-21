@@ -11,8 +11,12 @@ serde_path_to_error = "0.1.20"
 thiserror = "2.0.21"
 time = "0.3.55"
 tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "net", "signal"] }
-tower-http = { version = "0.7.1", features = ["cors", "limit", "timeout"] }
+tower-http = { version = "0.7.1", features = ["cors", "set-header", "timeout"] }
 
 [dev-dependencies]
 http-body-util = "0.1.5"
 tower = { version = "0.5.3", features = ["util"] }
+
+[profile.release]
+lto = "thin"
+strip = true

@@ -202,3 +202,75 @@ async fn bad_today_is_400() {
         assert_eq!(body["error"]["code"], json!("invalid_query"), "{path}");
     }
 }
+
+// --- Hardening ----------------------------------------------------------------
+
+use axum::body::Body;
+use axum::http::Request;
+
+#[tokio::test]
+async fn oversized_body_is_413_in_our_format() {
+    let big = format!(r#"{{"price":1{}}}"#, " ".repeat(20 * 1024));
+    let (status, body) = post_json("/v1/valuation", &big).await;
+    assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
+    assert_eq!(body["error"]["code"], json!("too_large"));
+}
+
+async fn raw(req: Request<Body>) -> axum::response::Response {
+    use tower::ServiceExt;
+    common::test_app().oneshot(req).await.unwrap()
+}
+
+#[tokio::test]
+async fn cors_allows_the_website_only() {
+    let res = raw(Request::get("/health")
+        .header("origin", "https://paradoxicsys.github.io")
+        .body(Body::empty())
+        .unwrap())
+    .await;
+    assert_eq!(
+        res.headers()["access-control-allow-origin"],
+        "https://paradoxicsys.github.io"
+    );
+
+    let res = raw(Request::get("/health")
+        .header("origin", "https://evil.example")
+        .body(Body::empty())
+        .unwrap())
+    .await;
+    assert!(res.headers().get("access-control-allow-origin").is_none());
+}
+
+#[tokio::test]
+async fn cors_preflight_for_post() {
+    let req = Request::options("/v1/valuation")
+        .header("origin", "https://paradoxicsys.github.io")
+        .header("access-control-request-method", "POST")
+        .header("access-control-request-headers", "content-type")
+        .body(Body::empty())
+        .unwrap();
+    let res = raw(req).await;
+    assert!(res.status().is_success(), "preflight was {}", res.status());
+    let methods = res.headers()["access-control-allow-methods"]
+        .to_str()
+        .unwrap()
+        .to_owned();
+    assert!(methods.contains("POST"), "{methods}");
+}
+
+#[tokio::test]
+async fn security_headers_on_every_response() {
+    let res = raw(Request::get("/nope").body(Body::empty()).unwrap()).await;
+    assert_eq!(res.headers()["x-content-type-options"], "nosniff");
+    assert_eq!(res.headers()["referrer-policy"], "no-referrer");
+}
+
+#[test]
+fn allowed_origins_config() {
+    use pay_per_rupee_api::app::Config;
+    let (c, bad) = Config::new(Some("https://a.example, https://b.example/ ,nonsense,"));
+    assert_eq!(c.allowed_origins.len(), 2);
+    assert_eq!(c.allowed_origins[1], "https://b.example"); // trailing slash removed
+    assert_eq!(bad, ["nonsense"]);
+    assert_eq!(Config::default().allowed_origins.len(), 3);
+}
