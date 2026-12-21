@@ -1,0 +1,2121 @@
+{
+  "$comment": "Shared golden cases for the TypeScript site (tests/golden.test.ts) and the Rust API (api/tests/golden.rs). Generated from lib/valuation.ts, whose results are checked against hand-worked figures in tests/valuation.test.ts. Regenerate only after an intended change: UPDATE_GOLDEN=1 npx vitest run tests/golden.test.ts",
+  "version": 1,
+  "cases": [
+    {
+      "name": "preset: OYO (with tax-credit adjustment)",
+      "input": {
+        "price": 14.68,
+        "shares": 17660000000,
+        "profitCr": 994,
+        "adjustmentCr": 678,
+        "revenueCr": 9358,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 25924.88
+        },
+        "hasAdjustment": true,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 316
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 0.5628539071347678
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 0.17893544733861835
+        },
+        "pe": {
+          "ok": true,
+          "value": 82.04075949367088
+        },
+        "margin": {
+          "ok": true,
+          "value": 0.03376789912374439
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 2.7703440906176535
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 1036.9952
+            },
+            "growth": {
+              "ok": true,
+              "value": 3.2816303797468356
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 518.4976
+            },
+            "growth": {
+              "ok": true,
+              "value": 1.6408151898734178
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "preset: Eternal",
+      "input": {
+        "price": 410.25,
+        "shares": 9650000000,
+        "profitCr": 493,
+        "adjustmentCr": null,
+        "revenueCr": 77956,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 395891.25
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 493
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 0.510880829015544
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 0.510880829015544
+        },
+        "pe": {
+          "ok": true,
+          "value": 803.0248478701826
+        },
+        "margin": {
+          "ok": true,
+          "value": 0.00632408025039766
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 5.078393580994407
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 15835.65
+            },
+            "growth": {
+              "ok": true,
+              "value": 32.1209939148073
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 7917.825
+            },
+            "growth": {
+              "ok": true,
+              "value": 16.06049695740365
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "preset: MRF",
+      "input": {
+        "price": 131825,
+        "shares": 4240000,
+        "profitCr": 2276,
+        "adjustmentCr": null,
+        "revenueCr": 33170,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 55893.8
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 2276
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 5367.924528301887
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 5367.924528301887
+        },
+        "pe": {
+          "ok": true,
+          "value": 24.557908611599295
+        },
+        "margin": {
+          "ok": true,
+          "value": 0.0686162194754296
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 1.6850708471510403
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2235.752
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.9823163444639719
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 1117.876
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.49115817223198593
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "MRF with a buying plan",
+      "input": {
+        "price": 131825,
+        "shares": 4240000,
+        "profitCr": 2276,
+        "adjustmentCr": null,
+        "revenueCr": 33170,
+        "quantity": 2,
+        "lowerPrice": 120000,
+        "higherPrice": 140000
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 55893.8
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 2276
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 5367.924528301887
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 5367.924528301887
+        },
+        "pe": {
+          "ok": true,
+          "value": 24.557908611599295
+        },
+        "margin": {
+          "ok": true,
+          "value": 0.0686162194754296
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 1.6850708471510403
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2235.752
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.9823163444639719
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 1117.876
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.49115817223198593
+            }
+          }
+        ],
+        "position": {
+          "quantity": 2,
+          "cost": 263650,
+          "lower": {
+            "atPrice": 120000,
+            "value": 240000,
+            "gain": -23650,
+            "gainPct": -0.08970225677982173
+          },
+          "higher": {
+            "atPrice": 140000,
+            "value": 280000,
+            "gain": 16350,
+            "gainPct": 0.06201403375687464
+          }
+        }
+      }
+    },
+    {
+      "name": "everything empty",
+      "input": {
+        "price": null,
+        "shares": null,
+        "profitCr": null,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "price only",
+      "input": {
+        "price": 100,
+        "shares": null,
+        "profitCr": null,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "price and shares, no profit yet",
+      "input": {
+        "price": 100,
+        "shares": 100000000,
+        "profitCr": null,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 1000
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 40
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 20
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "zero profit is loss-making",
+      "input": {
+        "price": 100,
+        "shares": 100000000,
+        "profitCr": 0,
+        "adjustmentCr": null,
+        "revenueCr": 500,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 1000
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 0
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 0
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 0
+        },
+        "pe": {
+          "ok": false,
+          "reason": "loss-making"
+        },
+        "margin": {
+          "ok": true,
+          "value": 0
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 2
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 40
+            },
+            "growth": {
+              "ok": false,
+              "reason": "loss-making"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 20
+            },
+            "growth": {
+              "ok": false,
+              "reason": "loss-making"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "negative profit",
+      "input": {
+        "price": 50,
+        "shares": 100000000,
+        "profitCr": -20,
+        "adjustmentCr": null,
+        "revenueCr": 400,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 500
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": -20
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": -2
+        },
+        "coreEps": {
+          "ok": true,
+          "value": -2
+        },
+        "pe": {
+          "ok": false,
+          "reason": "loss-making"
+        },
+        "margin": {
+          "ok": true,
+          "value": -0.05
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 1.25
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 20
+            },
+            "growth": {
+              "ok": false,
+              "reason": "loss-making"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 10
+            },
+            "growth": {
+              "ok": false,
+              "reason": "loss-making"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "adjustment bigger than profit",
+      "input": {
+        "price": 100,
+        "shares": 10000000,
+        "profitCr": 10,
+        "adjustmentCr": 20,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 100
+        },
+        "hasAdjustment": true,
+        "coreProfitCr": {
+          "ok": true,
+          "value": -10
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 10
+        },
+        "coreEps": {
+          "ok": true,
+          "value": -10
+        },
+        "pe": {
+          "ok": false,
+          "reason": "loss-making"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 4
+            },
+            "growth": {
+              "ok": false,
+              "reason": "loss-making"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2
+            },
+            "growth": {
+              "ok": false,
+              "reason": "loss-making"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "negative adjustment adds back a one-off loss",
+      "input": {
+        "price": 100,
+        "shares": 10000000,
+        "profitCr": 10,
+        "adjustmentCr": -5,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 100
+        },
+        "hasAdjustment": true,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 15
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 10
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 15
+        },
+        "pe": {
+          "ok": true,
+          "value": 6.666666666666667
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 4
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.26666666666666666
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.13333333333333333
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "zero adjustment counts as none",
+      "input": {
+        "price": 100,
+        "shares": 10000000,
+        "profitCr": 10,
+        "adjustmentCr": 0,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 100
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 10
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 10
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 10
+        },
+        "pe": {
+          "ok": true,
+          "value": 10
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 4
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.4
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.2
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "zero revenue",
+      "input": {
+        "price": 100,
+        "shares": 10000000,
+        "profitCr": 10,
+        "adjustmentCr": null,
+        "revenueCr": 0,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 100
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 10
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 10
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 10
+        },
+        "pe": {
+          "ok": true,
+          "value": 10
+        },
+        "margin": {
+          "ok": false,
+          "reason": "zero-revenue"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "zero-revenue"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 4
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.4
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.2
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "revenue missing",
+      "input": {
+        "price": 100,
+        "shares": 10000000,
+        "profitCr": 10,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 100
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 10
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 10
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 10
+        },
+        "pe": {
+          "ok": true,
+          "value": 10
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 4
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.4
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.2
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "negative revenue is invalid",
+      "input": {
+        "price": 100,
+        "shares": 10000000,
+        "profitCr": 10,
+        "adjustmentCr": null,
+        "revenueCr": -1,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 100
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 10
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 10
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 10
+        },
+        "pe": {
+          "ok": true,
+          "value": 10
+        },
+        "margin": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 4
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.4
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.2
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "zero price is invalid",
+      "input": {
+        "price": 0,
+        "shares": 10000000,
+        "profitCr": 10,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 10
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 10
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 10
+        },
+        "pe": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "negative shares is invalid",
+      "input": {
+        "price": 10,
+        "shares": -5,
+        "profitCr": 10,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 10
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "zero shares is invalid",
+      "input": {
+        "price": 10,
+        "shares": 0,
+        "profitCr": 10,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 10
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "P/E exactly 20",
+      "input": {
+        "price": 20,
+        "shares": 10000000,
+        "profitCr": 1,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 20
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 1
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 1
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 1
+        },
+        "pe": {
+          "ok": true,
+          "value": 20
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.8
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.8
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.4
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.4
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "P/E exactly 35",
+      "input": {
+        "price": 35,
+        "shares": 10000000,
+        "profitCr": 1,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 35
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 1
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 1
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 1
+        },
+        "pe": {
+          "ok": true,
+          "value": 35
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 1.4
+            },
+            "growth": {
+              "ok": true,
+              "value": 1.4
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.7
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.7
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "P/E exactly 80",
+      "input": {
+        "price": 80,
+        "shares": 10000000,
+        "profitCr": 1,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 80
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 1
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 1
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 1
+        },
+        "pe": {
+          "ok": true,
+          "value": 80
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 3.2
+            },
+            "growth": {
+              "ok": true,
+              "value": 3.2
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 1.6
+            },
+            "growth": {
+              "ok": true,
+              "value": 1.6
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "P/E 10 (cheap-ish)",
+      "input": {
+        "price": 10,
+        "shares": 10000000,
+        "profitCr": 1,
+        "adjustmentCr": null,
+        "revenueCr": 20,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 10
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 1
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 1
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 1
+        },
+        "pe": {
+          "ok": true,
+          "value": 10
+        },
+        "margin": {
+          "ok": true,
+          "value": 0.05
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 0.5
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.4
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.4
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.2
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.2
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "growth needed exactly 1 at 25x",
+      "input": {
+        "price": 25,
+        "shares": 10000000,
+        "profitCr": 1,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 25
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 1
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 1
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 1
+        },
+        "pe": {
+          "ok": true,
+          "value": 25
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 1
+            },
+            "growth": {
+              "ok": true,
+              "value": 1
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.5
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.5
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "tiny profit, huge P/E",
+      "input": {
+        "price": 500,
+        "shares": 1000000000,
+        "profitCr": 0.01,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 50000
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 0.01
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 0.0001
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 0.0001
+        },
+        "pe": {
+          "ok": true,
+          "value": 5000000
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 2000
+            },
+            "growth": {
+              "ok": true,
+              "value": 200000
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 1000
+            },
+            "growth": {
+              "ok": true,
+              "value": 100000
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "fractional share count",
+      "input": {
+        "price": 12.5,
+        "shares": 1234567.5,
+        "profitCr": 3.3,
+        "adjustmentCr": null,
+        "revenueCr": 40.7,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 1.543209375
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 3.3
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 26.730008687252823
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 26.730008687252823
+        },
+        "pe": {
+          "ok": true,
+          "value": 0.46763920454545455
+        },
+        "margin": {
+          "ok": true,
+          "value": 0.08108108108108107
+        },
+        "priceToSales": {
+          "ok": true,
+          "value": 0.03791669226044226
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.061728375
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.018705568181818184
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 0.0308641875
+            },
+            "growth": {
+              "ok": true,
+              "value": 0.009352784090909092
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "overflow becomes invalid, never Infinity",
+      "input": {
+        "price": 1e+300,
+        "shares": 1e+300,
+        "profitCr": 1,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": null,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 1
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 9.999999999999999e-294
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 9.999999999999999e-294
+        },
+        "pe": {
+          "ok": false,
+          "reason": "invalid"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "invalid"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "invalid"
+            }
+          }
+        ],
+        "position": null
+      }
+    },
+    {
+      "name": "buying plan with both prices",
+      "input": {
+        "price": 410.25,
+        "shares": 9650000000,
+        "profitCr": 493,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": 10,
+        "lowerPrice": 300,
+        "higherPrice": 500
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": true,
+          "value": 395891.25
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": true,
+          "value": 493
+        },
+        "reportedEps": {
+          "ok": true,
+          "value": 0.510880829015544
+        },
+        "coreEps": {
+          "ok": true,
+          "value": 0.510880829015544
+        },
+        "pe": {
+          "ok": true,
+          "value": 803.0248478701826
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 15835.65
+            },
+            "growth": {
+              "ok": true,
+              "value": 32.1209939148073
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": true,
+              "value": 7917.825
+            },
+            "growth": {
+              "ok": true,
+              "value": 16.06049695740365
+            }
+          }
+        ],
+        "position": {
+          "quantity": 10,
+          "cost": 4102.5,
+          "lower": {
+            "atPrice": 300,
+            "value": 3000,
+            "gain": -1102.5,
+            "gainPct": -0.2687385740402194
+          },
+          "higher": {
+            "atPrice": 500,
+            "value": 5000,
+            "gain": 897.5,
+            "gainPct": 0.21876904326630103
+          }
+        }
+      }
+    },
+    {
+      "name": "buying plan with only a higher price",
+      "input": {
+        "price": 100,
+        "shares": null,
+        "profitCr": null,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": 5,
+        "lowerPrice": null,
+        "higherPrice": 120
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          }
+        ],
+        "position": {
+          "quantity": 5,
+          "cost": 500,
+          "lower": null,
+          "higher": {
+            "atPrice": 120,
+            "value": 600,
+            "gain": 100,
+            "gainPct": 0.2
+          }
+        }
+      }
+    },
+    {
+      "name": "buying plan ignores zero or negative prices",
+      "input": {
+        "price": 100,
+        "shares": null,
+        "profitCr": null,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": 5,
+        "lowerPrice": 0,
+        "higherPrice": -3
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          }
+        ],
+        "position": {
+          "quantity": 5,
+          "cost": 500,
+          "lower": null,
+          "higher": null
+        }
+      }
+    },
+    {
+      "name": "quantity without price",
+      "input": {
+        "price": null,
+        "shares": null,
+        "profitCr": null,
+        "adjustmentCr": null,
+        "revenueCr": null,
+        "quantity": 10,
+        "lowerPrice": null,
+        "higherPrice": null
+      },
+      "expected": {
+        "marketCapCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "hasAdjustment": false,
+        "coreProfitCr": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "reportedEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "coreEps": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "pe": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "margin": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "priceToSales": {
+          "ok": false,
+          "reason": "missing"
+        },
+        "benchmarks": [
+          {
+            "multiple": 25,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          },
+          {
+            "multiple": 50,
+            "requiredProfitCr": {
+              "ok": false,
+              "reason": "missing"
+            },
+            "growth": {
+              "ok": false,
+              "reason": "missing"
+            }
+          }
+        ],
+        "position": null
+      }
+    }
+  ]
+}
