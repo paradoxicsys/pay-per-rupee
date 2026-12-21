@@ -8,6 +8,7 @@ import { FinancialsPanel } from "@/components/stock/FinancialsPanel";
 import { KeyStats } from "@/components/stock/KeyStats";
 import { DataBadges, StockProvenance, StockVerdict } from "@/components/stock/LiveData";
 import { StockTabs } from "@/components/stock/StockTabs";
+import { StarButton } from "@/components/watchlist/StarButton";
 import { findBySlug, overviewOf, RECORDS } from "@/lib/data/catalog";
 import { formatDate } from "@/lib/data/fiscal";
 import { tickerToSlug } from "@/lib/data/slug";
@@ -97,6 +98,7 @@ export default async function StockPage({ params }: PageProps<"/stocks/[ticker]"
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <StarButton ticker={record.ticker} name={record.name} variant="full" />
           <BandChip summary={summary} size="md" />
           <DataBadges record={record} />
         </div>

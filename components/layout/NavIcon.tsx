@@ -1,5 +1,5 @@
 /** Simple outline icons for the navigation (decorative: labels carry the meaning). */
-export function NavIcon({ name }: { name: "explore" | "calculator" }) {
+export function NavIcon({ name }: { name: "explore" | "watchlist" | "calculator" }) {
   const common = {
     width: 22,
     height: 22,
@@ -16,6 +16,13 @@ export function NavIcon({ name }: { name: "explore" | "calculator" }) {
       <svg {...common}>
         <circle cx="12" cy="12" r="9" />
         <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
+      </svg>
+    );
+  }
+  if (name === "watchlist") {
+    return (
+      <svg {...common}>
+        <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />
       </svg>
     );
   }

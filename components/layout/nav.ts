@@ -1,6 +1,7 @@
 /** Main sections, shared by the top bar and the phone tab bar. */
 export const NAV_ITEMS = [
   { href: "/", label: "Explore", icon: "explore" },
+  { href: "/watchlist", label: "Watchlist", icon: "watchlist" },
   { href: "/calculator", label: "Calculator", icon: "calculator" },
 ] as const;
 

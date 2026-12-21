@@ -27,6 +27,7 @@ The most "expensive" share is the cheapest by profit.
 - **A plain-English verdict**, from "cheap-ish" to "expectations-heavy", with a copy button.
 - **Growth already priced in:** how much profit must grow to justify today's price.
 - **Scenario simulator:** change profit growth and future P/E to see the implied share price.
+- **Watchlist:** star companies to keep them in one place (saved in your browser, no account needed).
 - **Company search** with each figure's source and date, warnings when data may be stale, and your own edits clearly marked.
 - **Built for India:** ₹, lakh and crore everywhere. Mobile-friendly, with dark mode.
 
